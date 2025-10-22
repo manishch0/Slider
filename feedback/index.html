@@ -1,0 +1,31 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satisfaction Slider</title>
+  <!-- <link rel="stylesheet" href="satisfaction-slider.css"> -->
+  <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="SliderHeading">How likely is that you would recommend our bank as preferred Banking Partner to you known persons?</h1>
+
+    <div class="satisfaction-slider" id="slider1">
+      <label class="SliderHeading" for="satisfaction-input-1"> (Rating of 10 being the best)</label>
+      <div class="slider-container">
+        <div class="slider-track">
+          <div class="slider-fill"></div>
+        </div>
+        <div class="slider-indicators"></div>
+        <div class="slider-numbers"></div>
+        <input type="range" id="satisfaction-input-1" class="satisfaction-input" min="0" max="10" step="1" value="0" aria-label="How likely is that you would recommend our bank as preferred Banking Partner to you">
+      </div>
+      <div class="slider-value">Selected value: <span>5.0</span></div>
+    </div>
+    <script src="./index.js"></script>
+    <!-- <script src="satisfaction-slider.js"></script> -->
+</body>
+
+</html>

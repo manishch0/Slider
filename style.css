@@ -1,0 +1,132 @@
+:root {
+  --track-width: 80%;
+  --track-height: 10px;
+  --gray: #E2E2E2;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 40px;
+  background: #fff;
+}
+
+.feedback-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.divider {
+  border: 1px solid #a51e36;
+  margin-bottom: 18px;
+}
+
+.question {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  text-align: center;
+}
+
+/* === Slider Track === */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--track-width);
+  height: var(--track-height);
+  border-radius: 8px;
+  background: var(--gray);
+  margin: 0 auto;
+  display: block;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.15s linear;
+  position: relative;
+  z-index: 2; /* Make sure it’s above dots */
+}
+
+/* === Slider Thumb === */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 26px;
+  width: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #ddd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  margin-top: calc((var(--track-height) * -1) / 2);
+  cursor: pointer;
+  position: relative;
+  z-index: 5; /* ensure thumb sits on top of dots */
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 26px;
+  width: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #ddd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+/* === Rating Dots === */
+.rating-dots {
+  display: flex;
+  justify-content: space-between;
+  width: var(--track-width);
+  margin: 0 auto;
+  margin-top: -18px; /* 👈 moves dots upward under the slider */
+  position: relative;
+  font-weight: 500;
+  color: #111;
+  font-size: 15px;
+  z-index: 1; /* below the slider */
+}
+
+/* === Dots Styling === */
+.rating-dots span {
+  position: relative;
+  text-align: center;
+}
+
+.rating-dots span::before {
+  content: '';
+  position: absolute;
+  top: -6px; /* 👈 aligns dots vertically so slider overlaps */
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--gray);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.12);
+  transition: all 0.18s ease;
+}
+
+/* === Dot Sizes (6px → 16px) === */
+.rating-dots span[data-index="1"]::before { width: 6px; height: 6px; }
+.rating-dots span[data-index="2"]::before { width: 7px; height: 7px; }
+.rating-dots span[data-index="3"]::before { width: 8px; height: 8px; }
+.rating-dots span[data-index="4"]::before { width: 9px; height: 9px; }
+.rating-dots span[data-index="5"]::before { width: 10px; height: 10px; }
+.rating-dots span[data-index="6"]::before { width: 11px; height: 11px; }
+.rating-dots span[data-index="7"]::before { width: 12px; height: 12px; }
+.rating-dots span[data-index="8"]::before { width: 13px; height: 13px; }
+.rating-dots span[data-index="9"]::before { width: 14px; height: 14px; }
+.rating-dots span[data-index="10"]::before { width: 16px; height: 16px; }
+
+/* === Active Dot Highlight === */
+.rating-dots span.active::before {
+  background: #1bb003;
+  border-color: #1bb003;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.18);
+}
